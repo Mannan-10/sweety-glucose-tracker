@@ -4,6 +4,7 @@ import cors from "cors";
 import prisma from "./config/prisma.js";
 
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -32,13 +33,15 @@ app.get("/api/health", async (req, res) => {
         });
     } catch {error} {
         console.error(error);
-
+        
         res.status(503).json({
             success: false,
             message: "Database connection failed."
         });
     }
 });
+//Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Error middleware
 app.use(notFound);
