@@ -7,8 +7,11 @@ import {
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Readings from "./pages/Readings";
+import Reports from "./pages/Reports";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
 
 function App() {
     return (
@@ -18,6 +21,8 @@ function App() {
                 path="/"
                 element={<Navigate to="/dashboard" replace />}
             />
+
+            {/* Public routes */}
 
             <Route
                 path="/login"
@@ -29,12 +34,28 @@ function App() {
                 element={<Register />}
             />
 
+            {/* Protected routes */}
+
             <Route element={<ProtectedRoute />}>
 
-                <Route
-                    path="/dashboard"
-                    element={<Dashboard />}
-                />
+                <Route element={<Layout />}>
+
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/readings"
+                        element={<Readings />}
+                    />
+
+                    <Route
+                        path="/reports"
+                        element={<Reports />}
+                    />
+
+                </Route>
 
             </Route>
 
