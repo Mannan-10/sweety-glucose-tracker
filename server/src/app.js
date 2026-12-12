@@ -5,6 +5,7 @@ import prisma from "./config/prisma.js";
 
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
+import readingRoutes from "./routes/readingRoutes.js";
 
 const app = express();
 
@@ -40,8 +41,9 @@ app.get("/api/health", async (req, res) => {
         });
     }
 });
-//Authentication routes
+//API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/readings", readingRoutes);
 
 // Error middleware
 app.use(notFound);
