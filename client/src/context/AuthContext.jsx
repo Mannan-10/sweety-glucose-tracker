@@ -1,9 +1,4 @@
-import {
-    createContext,
-    useContext,
-    useState,
-    useEffect
-} from "react";
+import { useState, useEffect } from "react";
 
 import {
     loginUser,
@@ -11,7 +6,7 @@ import {
     getProfile
 } from "../api/authApi";
 
-const AuthContext = createContext(null);
+import AuthContext from "./AuthStore";
 
 export const AuthProvider = ({ children }) => {
 
@@ -43,10 +38,12 @@ export const AuthProvider = ({ children }) => {
                         setUser(data.user);
                     }
                 }
-            } catch (error) {
+
+            } catch {
                 if (active) {
                     setUser(null);
                 }
+
             } finally {
                 if (active) {
                     setLoading(false);
@@ -64,6 +61,7 @@ export const AuthProvider = ({ children }) => {
                 handleUnauthorized
             );
         };
+
     }, []);
 
     const login = async (credentials) => {
@@ -102,8 +100,4 @@ export const AuthProvider = ({ children }) => {
             {children}
         </AuthContext.Provider>
     );
-};
-
-export const useAuth = () => {
-    return useContext(AuthContext);
 };

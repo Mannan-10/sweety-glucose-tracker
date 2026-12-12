@@ -11,7 +11,7 @@ import {
     X
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 
 const Layout = () => {
     const { user, logout } = useAuth();

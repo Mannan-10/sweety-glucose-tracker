@@ -10,7 +10,7 @@ import {
     LoaderCircle
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { getDailyReport } from "../api/reportApi";
 import { deleteReading } from "../api/readingApi";
 
