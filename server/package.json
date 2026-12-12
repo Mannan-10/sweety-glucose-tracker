@@ -7,7 +7,10 @@
     "test": "vitest run",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:integration": "vitest run tests/integration.test.js",
+    "test:unit": "vitest run --exclude tests/integration.test.js",
+    "test:db": "node --env-file=.env.test ./node_modules/prisma/build/index.js migrate deploy"
   },
   "keywords": [],
   "author": "",
