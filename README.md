@@ -2,6 +2,29 @@
 
 A full-stack web application for recording, managing and reviewing blood glucose measurements. Built as a technical assignment for the Junior Full Stack Developer – JavaScript & AI role at Kenpath Technologies.
 
+## Application Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Glucose Readings
+![Readings](screenshots/readings.png)
+
+### Add Glucose Reading
+![Add Reading](screenshots/add-reading.png)
+
+### Daily Report
+![Daily Report](screenshots/daily-report.png)
+
+### Month-to-Date Report
+![Month-to-Date Report](screenshots/month-to-date-report.png)
+
+### Previous Month Report
+![Monthly Report](screenshots/monthly-report.png)
+
 ## Features
 
 - User registration, login, JWT authentication and bcrypt password hashing.
